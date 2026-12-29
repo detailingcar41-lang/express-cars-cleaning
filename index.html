@@ -93,3 +93,51 @@ if (hero) {
     makeCarImage("EXPRESS CARS CLEANING", "#e9b95c") + '")';
 }
 </script>
+
+<script>
+(function () {
+  function makeFallback(label) {
+    const safeLabel = String(label || "CAR DETAILING")
+      .replace(/[&<>"']/g, "");
+
+    const svg = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500">
+        <defs>
+          <linearGradient id="bg" x2="1" y2="1">
+            <stop stop-color="#26384b"/>
+            <stop offset="1" stop-color="#080b10"/>
+          </linearGradient>
+        </defs>
+        <rect width="900" height="500" fill="url(#bg)"/>
+        <circle cx="720" cy="100" r="100" fill="#d9aa50" opacity=".15"/>
+        <path d="M90 340 L190 340 L270 230 Q295 195 345 195 L570 195 Q620 195 665 255 L735 290 L790 340 L810 380 L90 380Z"
+          fill="#b18a42" stroke="#f0c66d" stroke-width="6"/>
+        <path d="M300 235 L355 215 L555 215 Q590 215 625 270 L270 270Z"
+          fill="#b9d5e5" opacity=".8"/>
+        <circle cx="260" cy="370" r="48" fill="#090b0f" stroke="#aaa" stroke-width="9"/>
+        <circle cx="665" cy="370" r="48" fill="#090b0f" stroke="#aaa" stroke-width="9"/>
+        <text x="450" y="455" fill="white" font-size="28"
+          font-family="Arial" text-anchor="middle">${safeLabel}</text>
+      </svg>`;
+
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  }
+
+  document.querySelectorAll("img").forEach(function (img) {
+    function showFallback() {
+      if (img.dataset.fallbackDone) return;
+      img.dataset.fallbackDone = "yes";
+      img.src = makeFallback(img.alt || "EXPRESS CARS CLEANING");
+    }
+
+    img.addEventListener("error", showFallback);
+
+    if (img.complete && img.naturalWidth === 0) {
+      showFallback();
+    }
+  });
+})();
+</script>
+</body>
+</html>
+
